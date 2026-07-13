@@ -1,17 +1,12 @@
 export type DialTestVideoSlug =
-  // Udit Madan Shadrack interview
-  | "udit-madan-shadrack"
-  // Dormant — Good Employer round 2 — 8-video dial test
-  | "cnn-robotics-full"
-  | "cnn-clip-1-human-robot"
-  | "cnn-clip-2-full-open"
-  | "cnn-clip-3-jobs-reframe"
-  | "cnn-clip-4-innovation"
-  | "fox-business-robotics"
-  | "sanders-ai-robots"
-  | "good-employer-default"
-  // Dormant — Good Employer round 1
-  | "amazon-robotic-tech";
+  | "coca-cola-secret-santa"
+  | "coca-cola-holidays"
+  | "coca-cola-share-a-coke"
+  | "coca-cola-zero-best-coke"
+  | "coca-cola-zero-fight-song"
+  | "diet-coke-ad-break"
+  | "diet-coke-ponytail"
+  | "diet-coke-typo";
 export type DialTestVideoFormat = "mp4" | "hls";
 
 export interface DialTestVideo {
@@ -26,86 +21,64 @@ export interface ResolvedDialTestVideo extends DialTestVideo {
   usedFallback: boolean;
 }
 
-export const DEFAULT_DIAL_TEST_VIDEO_SLUG: DialTestVideoSlug = "udit-madan-shadrack";
+export const DEFAULT_DIAL_TEST_VIDEO_SLUG: DialTestVideoSlug = "coca-cola-secret-santa";
 
-// The bucket is literally named "Good Employer Content" (with spaces). The
-// percent-encoded form ("Good%20Employer%20Content") is what actually resolves,
-// so the %20 is stored verbatim and must NOT be stripped, renamed, or
-// "cleaned up".
+// The bucket is named "coke demo" (with a space). The percent-encoded form
+// ("coke%20demo") is what actually resolves, so the %20 is stored verbatim
+// and must NOT be stripped, renamed, or "cleaned up".
 const SUPABASE_VIDEO_BASE =
-  "https://tkymslezfmtkyebnagad.supabase.co/storage/v1/object/public/Good%20Employer%20Content";
+  "https://vkfnbrwrdvmulnkkwklp.supabase.co/storage/v1/object/public/coke%20demo";
 
-// "Good Employer" dial round 2 — 8 videos (5 CNN clips, Fox Business, Sanders,
-// plus a default alias). Each is fielded on its own `?video=` slug as a
-// separate Lucid campaign. All clips are mp4 in the public "Good Employer
-// Content" Supabase Storage bucket. The default/fallback is `cnn-robotics-full`
-// (16:9) so a bare or invalid URL never lands on the portrait clip.
-//
-// ASPECT RATIO: sanders-ai-robots is PORTRAIT (590×1280); all others are 16:9
-// landscape. The video elements use `object-contain`, so each source is
-// fit/letterboxed to its own aspect ratio without cropping or stretching.
+// Coke demo — 8 videos, monadic design (one video per Lucid cell via
+// `?video=` slug). All clips are mp4 in the public "coke demo" Supabase
+// Storage bucket.
 export const DIAL_TEST_VIDEOS: Record<DialTestVideoSlug, DialTestVideo> = {
-  // ── Udit Madan Shadrack — active ──────────────────────────────────────
-  "udit-madan-shadrack": {
-    slug: "udit-madan-shadrack",
-    title: "Udit Madan Shadrack Interview",
-    src: "https://tkymslezfmtkyebnagad.supabase.co/storage/v1/object/public/amazonvideos/Udit%20Madan%20Shadrack%20Interview.mp4",
+  "coca-cola-secret-santa": {
+    slug: "coca-cola-secret-santa",
+    title: "Coca-Cola — Secret Santa 2024",
+    src: `${SUPABASE_VIDEO_BASE}/Coca-Cola%20-%20Secret%20Santa%202024.mp4`,
     format: "mp4",
   },
-  // ── Dormant — Good Employer round 2 ───────────────────────────────────
-  "cnn-robotics-full": {
-    slug: "cnn-robotics-full",
-    title: "CNN — Full Clip",
-    src: `${SUPABASE_VIDEO_BASE}/cnn-robotics-full.mp4`,
+  "coca-cola-holidays": {
+    slug: "coca-cola-holidays",
+    title: "Coca-Cola — Holidays Are Coming",
+    src: `${SUPABASE_VIDEO_BASE}/Coca-Cola%20Holidays%20Are%20Coming.mp4`,
     format: "mp4",
   },
-  "cnn-clip-1-human-robot": {
-    slug: "cnn-clip-1-human-robot",
-    title: "CNN — Clip 1: Human-Robot Collaboration",
-    src: `${SUPABASE_VIDEO_BASE}/cnn-clip-1-human-robot.mp4`,
+  "coca-cola-share-a-coke": {
+    slug: "coca-cola-share-a-coke",
+    title: "Coca-Cola — Who Will You Share A Coke With",
+    src: `${SUPABASE_VIDEO_BASE}/Coca-Cola%20Who%20will%20you%20Share%20A%20Coke%20with.mp4`,
     format: "mp4",
   },
-  "cnn-clip-2-full-open": {
-    slug: "cnn-clip-2-full-open",
-    title: "CNN — Clip 2: Full Open",
-    src: `${SUPABASE_VIDEO_BASE}/cnn-clip-2-full-open.mp4`,
+  "coca-cola-zero-best-coke": {
+    slug: "coca-cola-zero-best-coke",
+    title: "Coca-Cola Zero Sugar — Best Coke Ever",
+    src: `${SUPABASE_VIDEO_BASE}/Coca-Cola%20Zero%20Sugar.%20Best%20Coke%20Ever%20Yes%20No.mp4`,
     format: "mp4",
   },
-  "cnn-clip-3-jobs-reframe": {
-    slug: "cnn-clip-3-jobs-reframe",
-    title: "CNN — Clip 3: Jobs Reframe",
-    src: `${SUPABASE_VIDEO_BASE}/cnn-clip-3-jobs-reframe.mp4`,
+  "coca-cola-zero-fight-song": {
+    slug: "coca-cola-zero-fight-song",
+    title: "Coca-Cola Zero Sugar — Fight Song",
+    src: `${SUPABASE_VIDEO_BASE}/Coca-Cola%20Zero%20Sugar.%20Fight%20Song.mp4`,
     format: "mp4",
   },
-  "cnn-clip-4-innovation": {
-    slug: "cnn-clip-4-innovation",
-    title: "CNN — Clip 4: Innovation",
-    src: `${SUPABASE_VIDEO_BASE}/cnn-clip-4-innovation.mp4`,
+  "diet-coke-ad-break": {
+    slug: "diet-coke-ad-break",
+    title: "Diet Coke — Ad Break Break",
+    src: `${SUPABASE_VIDEO_BASE}/Diet%20Coke%20_%20Ad%20Break%20Break.mp4`,
     format: "mp4",
   },
-  "fox-business-robotics": {
-    slug: "fox-business-robotics",
-    title: "Fox Business — Prime Day Robotics",
-    src: `${SUPABASE_VIDEO_BASE}/fox-business-robotics.mp4`,
+  "diet-coke-ponytail": {
+    slug: "diet-coke-ponytail",
+    title: "Diet Coke — Know The Signs: Ponytail",
+    src: `${SUPABASE_VIDEO_BASE}/Diet%20Coke%20_%20Know%20The%20Signs%20_%20Ponytail.mp4`,
     format: "mp4",
   },
-  "sanders-ai-robots": {
-    slug: "sanders-ai-robots",
-    title: "Sanders — AI Robots Bezos (portrait)",
-    src: `${SUPABASE_VIDEO_BASE}/sanders-ai-robots.mp4`,
-    format: "mp4",
-  },
-  "good-employer-default": {
-    slug: "good-employer-default",
-    title: "Good Employer — Default (Full CNN Clip)",
-    src: `${SUPABASE_VIDEO_BASE}/cnn-robotics-full.mp4`,
-    format: "mp4",
-  },
-  // ── Dormant — round 1 ──────────────────────────────────────────────────
-  "amazon-robotic-tech": {
-    slug: "amazon-robotic-tech",
-    title: "Good Employer — Amazon Robotic Tech (dormant)",
-    src: `${SUPABASE_VIDEO_BASE}/amazon-robotic-tech.mp4`,
+  "diet-coke-typo": {
+    slug: "diet-coke-typo",
+    title: "Diet Coke — Know The Signs: Typo",
+    src: `${SUPABASE_VIDEO_BASE}/Diet%20Coke%20_%20Know%20The%20Signs%20_%20Typo.mp4`,
     format: "mp4",
   },
 };

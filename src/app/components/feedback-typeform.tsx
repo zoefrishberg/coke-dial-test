@@ -124,10 +124,11 @@ const shuffle = <T,>(input: T[]): T[] => {
   return copy;
 };
 
-// Udit Madan Shadrack round.
+// Coke demo round.
 //
-// Pre-video segmentation: 14 questions asked before the respondent sees the
-// clip. One question per step, all required, fixed order.
+// Pre-video segmentation: 11 questions asked before the respondent sees the
+// clip. One question per step, all required, fixed order. Four multi-select
+// questions use the existing "multi" type.
 const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
@@ -143,7 +144,7 @@ const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
       {
-        id: "BirthYear2025",
+        id: "BirthYear2022_13-99-v114",
         question: "What is your year of birth?",
         type: "year",
         placeholder: "YYYY",
@@ -156,20 +157,19 @@ const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
       {
-        id: "AnnualHouseholdIncome",
-        question: "What is your approximate annual household income in dollars?",
-        type: "dollar",
-        required: true,
-      },
-    ],
-  },
-  {
-    questions: [
-      {
-        id: "WhatRaceOrEthnicGroupMostIdentifyWith",
-        question: "What race or ethnic group do you most identify with?",
+        id: "AnnualHouseholdIncomeDollarsV1",
+        question: "What is your approximate annual household income?",
         type: "single",
-        options: ["White", "Black", "Asian", "Hispanic or Latino", "Other/Mixed"],
+        options: [
+          "Under $20,000",
+          "$20,000 to $39,999",
+          "$40,000 to $59,999",
+          "$60,000 to $79,999",
+          "$80,000 to $99,999",
+          "$100,000 to $149,999",
+          "$150,000 to $199,999",
+          "$200,000 and Over",
+        ],
         required: true,
       },
     ],
@@ -177,13 +177,35 @@ const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
       {
-        id: "EducationNumerical",
+        id: "EthnicityMultiSelect",
+        question:
+          "What is your race/ethnicity? Select all that apply.",
+        type: "multi",
+        options: [
+          "Native American",
+          "Asian",
+          "Black or African American",
+          "Hispanic or Latino/Latina/Latinx",
+          "Native Hawaiian or Pacific Islander",
+          "White",
+        ],
+        anchorOptions: ["Other"],
+        exclusiveOptions: [],
+        randomize: false,
+        required: true,
+      },
+    ],
+  },
+  {
+    questions: [
+      {
+        id: "EducationNumerical-v1",
         question: "What is your educational background?",
         type: "single",
         options: [
           "Some School / No Diploma",
-          "High School Graduate",
-          "Some College",
+          "High School Graduate/G.E.D Graduate",
+          "Technical/Trade Degree",
           "College Degree",
           "Postgraduate Degree",
         ],
@@ -194,29 +216,14 @@ const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
       {
-        id: "isYourCurrentJobInTechOrATechRelatedField",
-        question: "Is your current job in tech or a tech-related field?",
-        type: "single",
-        options: ["Yes", "No"],
-        required: true,
-      },
-    ],
-  },
-  {
-    questions: [
-      {
-        id: "JobSector-v14",
+        id: "areYouThePrimaryShopperForYourHouseholdForThingsLi",
         question:
-          "Which of the following best describes your current or former work industry?",
+          "Are you the primary shopper for your household for things like groceries, beverages, and household essentials?",
         type: "single",
         options: [
-          "Retail",
-          "Technology / digital / IT",
-          "Government / public sector",
-          "Journalism / media / entertainment",
-          "Transportation / distribution / warehousing",
-          "Other",
-          "Not relevant",
+          "Yes",
+          "I share this responsibility equally",
+          "No",
         ],
         required: true,
       },
@@ -225,10 +232,21 @@ const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
       {
-        id: "inPoliticsTodayDoYouConsiderYourself",
-        question: "In politics today, do you consider yourself...?",
-        type: "single",
-        options: ["A Republican", "A Democrat", "Independent", "Something else"],
+        id: "whereDoYouTypicallyPurchaseSoftDrinksSelectAllThat",
+        question:
+          "Where do you typically purchase soft drinks? Select all that apply.",
+        type: "multi",
+        options: [
+          "Grocery stores / supermarkets",
+          "Big-box stores (e.g., Walmart, Target)",
+          "Convenience stores / gas stations",
+          "Restaurants / fast-food places",
+          "Online delivery (e.g., Instacart, Amazon)",
+          "Vending machines",
+        ],
+        anchorOptions: ["I don't typically purchase soft drinks"],
+        exclusiveOptions: ["I don't typically purchase soft drinks"],
+        randomize: false,
         required: true,
       },
     ],
@@ -236,14 +254,38 @@ const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
       {
-        id: "whoDidYouVoteForInThe2024PresidentialElection-v1",
-        question: "Who did you vote for in the 2024 Presidential Election?",
+        id: "whichTypesOfBeveragesDoYouDrinkRegularlySelectAllT",
+        question:
+          "Which types of beverages do you drink regularly? Select all that apply.",
+        type: "multi",
+        options: [
+          "Regular soft drinks (full sugar)",
+          "Diet soft drinks (low/no sugar, e.g., Diet Coke)",
+          "Zero sugar soft drinks (e.g., Coke Zero Sugar)",
+          "Flavored water / seltzer",
+          "Energy drinks",
+          "Juice",
+          "Coffee / tea",
+        ],
+        anchorOptions: ["None of these"],
+        exclusiveOptions: ["None of these"],
+        randomize: false,
+        required: true,
+      },
+    ],
+  },
+  {
+    questions: [
+      {
+        id: "howOftenDoYouDrinkAnySoftDrinksInGeneral",
+        question: "How often do you drink any soft drinks in general?",
         type: "single",
         options: [
-          "Democrat Kamala Harris",
-          "Republican Donald Trump",
-          "Other",
-          "Did not vote",
+          "Daily",
+          "Several times per week",
+          "Weekly",
+          "Monthly",
+          "Less often/Never",
         ],
         required: true,
       },
@@ -252,29 +294,15 @@ const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
       {
-        id: "doYouConsiderYourselfPartOfTheMagaMakeAmericaGreat",
+        id: "inGeneralHowOftenDoYouSwitchBetweenSoftDrinkBrands",
         question:
-          "Do you consider yourself part of the MAGA (Make America Great Again) coalition or an America First populist?",
-        type: "slider",
-        leftLabel: "Definitely Not",
-        centerLabel: "Neutral / Unsure",
-        rightLabel: "Definitely Yes",
-        required: true,
-      },
-    ],
-  },
-  {
-    questions: [
-      {
-        id: "approximatelyHowMuchTimeOnAnAverageDayThisWeekDidY",
-        question:
-          "Approximately how much time on an average day this week did you spend reading, watching, or listening to the news?",
+          "In general, how often do you switch between soft drink brands?",
         type: "single",
         options: [
-          "None",
-          "Less than an hour",
-          "An hour or two",
-          "Three hours or more",
+          "I almost always stick to the same brand",
+          "I usually drink one brand but switch occasionally",
+          "I switch between brands regularly",
+          "I rarely drink soft drinks",
         ],
         required: true,
       },
@@ -283,38 +311,22 @@ const PRE_VIDEO_STEPS: Step[] = [
   {
     questions: [
       {
-        id: "doYouGetALotSomeOrVeryLittleOfYourNewsFromNational",
+        id: "inWhichOfTheFollowingSituationsAreYouLikelyToChoos",
         question:
-          "Do you get a lot, some, or very little of your news from national sources like major national papers or cable TV?",
-        type: "slider",
-        leftLabel: "Very Little",
-        centerLabel: "Some",
-        rightLabel: "A Lot",
-        required: true,
-      },
-    ],
-  },
-  {
-    questions: [
-      {
-        id: "onAScaleOfVeryInterestedToNotInterestedAtAllHowWou",
-        question:
-          "On a scale of very interested to not interested at all, how would you describe your level of political interest?",
-        type: "slider",
-        leftLabel: "Not at all Interested",
-        centerLabel: "Somewhat Interested",
-        rightLabel: "Very Interested",
-        required: true,
-      },
-    ],
-  },
-  {
-    questions: [
-      {
-        id: "AmazonPrimeMembership",
-        question: "Do you have an Amazon Prime membership?",
-        type: "single",
-        options: ["No", "Yes"],
+          "In which of the following situations are you likely to choose a soft drink? Select all that apply.",
+        type: "multi",
+        options: [
+          "With a meal or snack",
+          "At restaurants or fast-food places",
+          "During social gatherings",
+          "When relaxing at home",
+          "During work/school",
+          "As a treat or indulgence",
+          "When you are taking a break",
+        ],
+        anchorOptions: ["None of these"],
+        exclusiveOptions: ["None of these"],
+        randomize: false,
         required: true,
       },
     ],

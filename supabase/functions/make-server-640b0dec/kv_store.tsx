@@ -7,7 +7,7 @@ CREATE TABLE kv_store_640b0dec (
 );
 */
 
-// View at https://supabase.com/dashboard/project/hthkwfdkepuioyaycmqx/database/tables
+// View at https://supabase.com/dashboard/project/vkfnbrwrdvmulnkkwklp/database/tables
 
 // This file provides a simple key-value interface for storing Figma Make data. It should be adequate for most small-scale use cases.
 import { createClient } from "jsr:@supabase/supabase-js@2.49.8";

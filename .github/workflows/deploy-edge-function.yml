@@ -17,4 +17,4 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - run: supabase functions deploy make-server-640b0dec --project-ref tkymslezfmtkyebnagad
+      - run: supabase functions deploy make-server-640b0dec --project-ref vkfnbrwrdvmulnkkwklp
